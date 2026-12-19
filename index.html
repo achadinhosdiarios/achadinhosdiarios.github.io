@@ -158,7 +158,7 @@ function chips(){
   }));
 }
 
-fetch("produtos.json", {cache:"no-store"}).then(r => r.json()).then(d => { produtos = d; chips(); desenhar(); })
+fetch("https://raw.githubusercontent.com/felipetdreux-eng/esteira-achadinhos/main/fila/produtos_site.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => fetch("produtos.json", {cache:"no-store"}).then(r => r.json())).then(d => { produtos = d; chips(); desenhar(); })
   .catch(() => { $("grade").replaceChildren(); $("vazio").classList.remove("oculto"); });
 $("q").addEventListener("input", () => { mostrando = POR_PAGINA; desenhar(); });
 $("x").onclick = () => { $("q").value = ""; mostrando = POR_PAGINA; desenhar(); $("q").focus(); };
